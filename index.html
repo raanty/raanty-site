@@ -63,9 +63,15 @@
     .top-btn:hover{color:var(--text);border-color:var(--border-strong)}
     @media(max-width:780px){.platforms-top-grid,.platforms-bottom-grid,.donate-grid{grid-template-columns:1fr}.hero-watermark{font-size:160px;right:-24px}}
     @media(max-width:560px){header{flex-direction:column;align-items:flex-start;gap:12px}.hero{padding:44px 0 40px}}
+  
+    /* Gentle layered snowfall behind the site cards */
+    #snowfall{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+    body>*:not(#snowfall){position:relative;z-index:1}
+    @media (prefers-reduced-motion: reduce){#snowfall{display:none}}
   </style>
 </head>
 <body>
+  <canvas id="snowfall" aria-hidden="true"></canvas>
   <header>
     <a href="#" class="logo">@raanty</a>
     <nav>
@@ -130,6 +136,55 @@
   <script>
     function setTheme(theme){document.documentElement.setAttribute('data-theme',theme);document.getElementById('btn-light').classList.toggle('active',theme==='light');document.getElementById('btn-dark').classList.toggle('active',theme==='dark')}
     async function copyWallet(){const address=document.getElementById('ton-wallet').textContent.trim(),label=document.getElementById('copy-label'),icon=document.getElementById('copy-icon');try{await navigator.clipboard.writeText(address)}catch{const temp=document.createElement('textarea');temp.value=address;document.body.appendChild(temp);temp.select();document.execCommand('copy');document.body.removeChild(temp)}icon.textContent='✓';label.textContent='Скопировано';setTimeout(()=>{icon.textContent='⧉';label.textContent='Копировать адрес'},1800)}
+
+    (() => {
+      const canvas = document.getElementById('snowfall');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+      let width = 0, height = 0, flakes = [], last = 0, raf = 0;
+      const mobile = window.matchMedia('(max-width: 600px)').matches;
+      const COUNT = mobile ? 48 : 86;
+      const rand = (a,b) => a + Math.random() * (b-a);
+      function resize(){
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
+        canvas.style.width = width+'px'; canvas.style.height = height+'px';
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        flakes = Array.from({length:COUNT}, () => ({
+          x:rand(0,width), y:rand(0,height), r:rand(.7,2.5),
+          vy:rand(.28,1.05), vx:rand(-.22,.22), drift:rand(.25,.9),
+          phase:rand(0,Math.PI*2), alpha:rand(.22,.62), depth:rand(.45,1.2)
+        }));
+      }
+      function draw(t){
+        const dt = Math.min((t-last)/16.67 || 1, 2); last=t;
+        ctx.clearRect(0,0,width,height);
+        for(const f of flakes){
+          f.phase += .008*dt;
+          f.x += (f.vx + Math.sin(f.phase)*f.drift*.22)*dt;
+          f.y += f.vy*f.depth*dt;
+          if(f.y > height+5){f.y=-6;f.x=rand(0,width)}
+          if(f.x > width+6) f.x=-6; else if(f.x < -6) f.x=width+6;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+          ctx.shadowColor = 'rgba(255,255,255,.35)';
+          ctx.shadowBlur = f.r > 1.8 ? 5 : 1.5;
+          ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.shadowBlur=0;
+        raf=requestAnimationFrame(draw);
+      }
+      resize();
+      window.addEventListener('resize',resize,{passive:true});
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){cancelAnimationFrame(raf)}
+        else {last=0;raf=requestAnimationFrame(draw)}
+      });
+      raf=requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>
