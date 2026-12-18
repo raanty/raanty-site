@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@raanty — визитка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#f5f5f6;--surface:#fff;--surface-hover:#f0f0f2;--border:#e4e4e7;--border-strong:#d4d4d8;--text:#09090b;--text-muted:#71717a;--accent:#18181b;--accent-text:#fff;--inner-bg:#f4f4f5;--watermark:rgba(9,9,11,.04)}
+    [data-theme="dark"]{--bg:#08080a;--surface:#111114;--surface-hover:#17171b;--border:#232329;--border-strong:#32323b;--text:#f4f4f6;--text-muted:#8e8e98;--accent:#f4f4f6;--accent-text:#09090b;--inner-bg:#0c0c0f;--watermark:rgba(255,255,255,.035)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);transition:background-color .25s ease,color .25s ease}
+    body{max-width:960px;margin:0 auto;padding:0 20px 48px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .logo{font-weight:600;letter-spacing:-.02em}nav{display:flex;gap:22px;align-items:center}nav a{color:var(--text-muted);transition:color .2s}nav a:hover{color:var(--text)}.nav-cta{color:var(--text)!important;font-weight:500}
+    .hero{position:relative;overflow:hidden;padding:64px 0 56px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+    .hero-content{position:relative;z-index:2;max-width:620px}.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);margin-bottom:14px}
+    .hero-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+    .hero h1{font-size:clamp(54px,9vw,88px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin-bottom:20px}
+    .hero-quote{display:inline-block;padding-left:14px;border-left:2px solid var(--border-strong);font-size:16px;color:var(--text-muted);margin-bottom:28px}
+    .hero-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .theme-switcher{display:inline-flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px}
+    .theme-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--text-muted);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s}
+    .theme-btn.active{background:var(--accent);color:var(--accent-text)}
+    .scroll-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:var(--surface);border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:500;color:var(--text-muted);transition:all .2s}
+    .scroll-btn:hover{color:var(--text);border-color:var(--border-strong);background:var(--surface-hover)}
+    .hero-watermark{position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:clamp(180px,28vw,290px);font-weight:800;line-height:1;color:var(--watermark);user-select:none;pointer-events:none;z-index:1}
+    section{padding:52px 0 0}.section-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);letter-spacing:.03em;margin-bottom:6px}
+    .section-title{font-size:32px;font-weight:700;letter-spacing:-.03em;margin-bottom:24px}
+    .platforms-top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+    .platforms-bottom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .2s,background-color .2s,border-color .2s}
+    .card:hover{transform:translateY(-2px);background:var(--surface-hover);border-color:var(--border-strong)}
+    .card-media{position:relative;width:100%;aspect-ratio:16/10;background:var(--inner-bg);overflow:hidden;border-bottom:1px solid var(--border)}
+    .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .arrow-badge{position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:8px;background:rgba(15,15,18,.78);border:1px solid rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;backdrop-filter:blur(6px)}
+    .card-content{padding:16px 18px 18px}.card-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:6px}
+    .card-title{font-size:16px;font-weight:600;letter-spacing:-.015em;margin-bottom:4px}.card-link-text{font-size:13px;color:var(--text-muted)}
+    .card-link-text span{border-bottom:1px solid var(--border-strong);padding-bottom:1px}
+    .compact-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px}
+    .compact-left{display:flex;align-items:center;gap:14px;min-width:0}
+    .compact-icon{width:42px;height:42px;border-radius:10px;background:var(--inner-bg);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .compact-arrow{color:var(--text-muted);font-size:14px;flex-shrink:0}
+    .donate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .donate-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+    .donate-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .donate-title{font-size:16px;font-weight:600}.donate-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted)}
+    .donate-sublabel{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+    .wallet-box{background:var(--inner-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);word-break:break-all;margin-bottom:12px}
+    .copy-btn{display:inline-flex;align-items:center;gap:8px;background:var(--inner-bg);color:var(--text);border:1px solid var(--border-strong);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;width:fit-content;transition:all .2s}
+    .copy-btn:hover{background:var(--surface-hover)}
+    .ton-tg-link{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;border-bottom:1px solid var(--border-strong);padding-bottom:2px;width:fit-content}
+    .ton-tg-link:hover{border-color:var(--text)}
+    .promo-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:all .2s}
+    .promo-card:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+    .promo-title{font-size:20px;font-weight:700;letter-spacing:-.02em}
+    .promo-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--inner-bg);border:1px solid var(--border-strong);font-size:13px;font-weight:500;color:var(--text);white-space:nowrap}
+    footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted)}
+    .top-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);font-size:12px;transition:all .2s}
+    .top-btn:hover{color:var(--text);border-color:var(--border-strong)}
+    @media(max-width:780px){.platforms-top-grid,.platforms-bottom-grid,.donate-grid{grid-template-columns:1fr}.hero-watermark{font-size:160px;right:-24px}}
+    @media(max-width:560px){header{flex-direction:column;align-items:flex-start;gap:12px}.hero{padding:44px 0 40px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">@raanty</a>
+    <nav>
+      <a href="#platforms">Площадки</a>
+      <a href="#donations">Пожертвования</a>
+      <a href="https://t.me/raanty" target="_blank" rel="noopener" class="nav-cta">Написать ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="hero-dot"></span><span>мой уголок в сети</span></div>
+        <h1>raanty.</h1>
+        <p class="hero-quote">«делу время, а мне похуй щас»</p>
+        <div class="hero-controls">
+          <div class="theme-switcher" role="group" aria-label="Переключатель темы">
+            <button type="button" class="theme-btn" id="btn-light" onclick="setTheme('light')">☀ Светлая</button>
+            <button type="button" class="theme-btn active" id="btn-dark" onclick="setTheme('dark')">☾ Тёмная</button>
+          </div>
+          <a href="#platforms" class="scroll-btn">К площадкам ↓</a>
+        </div>
+      </div>
+      <div class="hero-watermark" aria-hidden="true">@</div>
+    </section>
+    <section id="platforms">
+      <div class="section-meta">01 / Контакты и соцсети</div><h2 class="section-title">Площадки</h2>
+      <div class="platforms-top-grid">
+        <a href="https://t.me/raanty" target="_blank" rel="noopener" class="card">
+          <div class="card-media"><img src="./14740.jpg" alt="Telegram (связь)" /><span class="arrow-badge">↗</span></div>
+          <div class="card-content"><div class="card-num">01</div><div class="card-title">Telegram (связь)</div><div class="card-link-text">— <span>t.me/raanty ↗</span></div></div>
+        </a>
+        <a href="https://t.me/skwaziklaif" target="_blank" rel="noopener" class="card">
+          <div class="card-media"><img src="./14741.jpg" alt="Канал «лайф»" /><span class="arrow-badge">↗</span></div>
+          <div class="card-content"><div class="card-num">02</div><div class="card-title">Канал «лайф»</div><div class="card-link-text">— <span>@skwaziklaif ↗</span></div></div>
+        </a>
+        <a href="https://t.me/spamfloxybot" target="_blank" rel="noopener" class="card">
+          <div class="card-media"><img src="./14739.jpg" alt="Бот при спамблоке" /><span class="arrow-badge">↗</span></div>
+          <div class="card-content"><div class="card-num">03</div><div class="card-title">Бот при спамблоке</div><div class="card-link-text">— <span>@spamfloxybot ↗</span></div></div>
+        </a>
+      </div>
+      <div class="platforms-bottom-grid">
+        <a href="https://share.dotify.fun/m0ZMFNlu" target="_blank" rel="noopener" class="card compact-card"><div class="compact-left"><div class="compact-icon">♫</div><div><div class="card-num">04</div><div class="card-title">Dotify</div><div class="card-link-text">— <span>Плейлист ↗</span></div></div></div><span class="compact-arrow">↗</span></a>
+        <a href="https://www.tiktok.com/@utgeoxy" target="_blank" rel="noopener" class="card compact-card"><div class="compact-left"><div class="compact-icon">▶</div><div><div class="card-num">05</div><div class="card-title">TikTok</div><div class="card-link-text">— <span>@utgeoxy ↗</span></div></div></div><span class="compact-arrow">↗</span></a>
+      </div>
+    </section>
+    <section id="donations">
+      <div class="section-meta">02 / Поддержка</div><h2 class="section-title">Пожертвования</h2>
+      <div class="donate-grid">
+        <div class="donate-card"><div><div class="donate-head"><span class="donate-title">TON/GRAM</span><span class="donate-tag">Кошелёк</span></div><div class="donate-sublabel">Адрес кошелька</div><div class="wallet-box" id="ton-wallet">UQBVcb6X7L8TV51-RCVnL0EgIb7sDfa2TCcikFAAUv7f20Cz</div></div><button type="button" class="copy-btn" id="copy-btn" onclick="copyWallet()"><span id="copy-icon">⧉</span><span id="copy-label">Копировать адрес</span></button></div>
+        <div class="donate-card"><div><div class="donate-head"><span class="donate-title">TON в Telegram</span><span class="donate-tag">Прямая ссылка</span></div><a href="https://t.me/raanty" target="_blank" rel="noopener" class="ton-tg-link">— raanty.t.me ↗</a></div></div>
+      </div>
+    </section>
+    <section id="recommendation">
+      <div class="section-meta">03 / Рекомендация</div>
+      <a href="https://t.me/quatgems" target="_blank" rel="noopener noreferrer" class="promo-card"><span class="promo-title">Лучший магазин</span><span class="promo-btn">Открыть ↗</span></a>
+    </section>
+  </main>
+  <footer><span>@raanty</span><a href="#" class="top-btn">Наверх ↑</a></footer>
+  <script>
+    function setTheme(theme){document.documentElement.setAttribute('data-theme',theme);document.getElementById('btn-light').classList.toggle('active',theme==='light');document.getElementById('btn-dark').classList.toggle('active',theme==='dark')}
+    async function copyWallet(){const address=document.getElementById('ton-wallet').textContent.trim(),label=document.getElementById('copy-label'),icon=document.getElementById('copy-icon');try{await navigator.clipboard.writeText(address)}catch{const temp=document.createElement('textarea');temp.value=address;document.body.appendChild(temp);temp.select();document.execCommand('copy');document.body.removeChild(temp)}icon.textContent='✓';label.textContent='Скопировано';setTimeout(()=>{icon.textContent='⧉';label.textContent='Копировать адрес'},1800)}
+  </script>
+</body>
+</html>
